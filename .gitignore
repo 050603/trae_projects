@@ -1,0 +1,36 @@
+# Dependencies
+venv/
+env/
+*.pyc
+__pycache__/
+
+# Data
+data/raw/
+data/processed/
+
+# Models
+*.pth
+models/
+
+# Results
+results/
+
+# Logs
+logs/
+
+# Configs
+*.yaml
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Misc
+*.log
+*.bak
