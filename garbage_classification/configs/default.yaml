@@ -1,0 +1,46 @@
+# Model Configuration
+model:
+  name: "resnet50"  # Options: custom_cnn, resnet18, resnet34, resnet50, resnet101, mobilenet_v2, mobilenet_v3_small, mobilenet_v3_large, efficientnet_b0, efficientnet_b1, efficientnet_b2, efficientnet_b3, densenet121, densenet169, vgg16, vgg19
+  pretrained: true  # Whether to use pretrained weights
+  freeze_backbone: false  # Whether to freeze backbone layers
+  num_classes: 4  # Number of output classes
+
+# Data Configuration
+data:
+  data_dir: "./data/raw"  # Path to the raw dataset
+  img_size: 224  # Input image size
+  batch_size: 32  # Batch size for training
+  num_workers: 4  # Number of workers for data loading
+  split_ratio: 0.8  # Train/validation split ratio
+  class_weights: null  # Class weights for imbalanced datasets (e.g., [1.0, 2.0, 3.0, 4.0])
+
+# Training Configuration
+training:
+  num_epochs: 50  # Number of training epochs
+  loss_function: "cross_entropy"  # Options: cross_entropy, weighted_cross_entropy
+  optimizer: "adam"  # Options: sgd, adam, adamw, rmsprop
+  learning_rate: 0.001  # Initial learning rate
+  weight_decay: 0.0001  # Weight decay for regularization
+  momentum: 0.9  # Momentum for SGD optimizer
+  scheduler: "reduce_lr_on_plateau"  # Options: step, reduce_lr_on_plateau, cosine, cosine_warm_restarts, none
+  step_size: 10  # Step size for StepLR scheduler
+  gamma: 0.1  # Gamma for StepLR scheduler
+  patience: 5  # Patience for ReduceLROnPlateau scheduler
+  factor: 0.1  # Factor for ReduceLROnPlateau scheduler
+  T_max: 50  # T_max for CosineAnnealingLR scheduler
+  T_0: 10  # T_0 for CosineAnnealingWarmRestarts scheduler
+  T_mult: 2  # T_mult for CosineAnnealingWarmRestarts scheduler
+
+# Checkpoint and Logging Configuration
+checkpoint:
+  checkpoint_dir: "./models"  # Directory to save model checkpoints
+  save_best_only: true  # Whether to save only the best model
+
+logging:
+  log_dir: "./results/logs"  # Directory to save training logs
+  print_freq: 1  # Print frequency (every N epochs)
+
+# Evaluation Configuration
+evaluation:
+  metrics: ["accuracy", "precision", "recall", "f1_score"]  # Metrics to evaluate
+  confusion_matrix: true  # Whether to generate confusion matrix
